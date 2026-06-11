@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 8 Mathematics Model Exam Portal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- MathJax for rendering equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    /* Premium font and styling enhancements */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    }
+    
+    .glass-morphism {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+
+  <!-- Header Panel -->
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/30">
+          <i class="fa-solid fa-calculator text-emerald-400 text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg md:text-xl text-slate-100">Addis Ababa Education Bureau</h1>
+          <p class="text-xs text-slate-400 font-medium">Grade 8 Math PSLE Model Exam</p>
+        </div>
+      </div>
+      
+      <!-- Requested Custom Timer Code Element -->
+      <div class="flex items-center space-x-2">
+        <div id="timer" style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;"> Time: 60m </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+    
+    <!-- Phase 1: Identity Registration Screen -->
+    <div id="registration-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl space-y-6">
+      <div class="text-center space-y-2">
+        <span class="px-3 py-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full">Official Standard Exam</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-100 mt-2">Examinee Identification</h2>
+        <p class="text-sm text-slate-400 max-w-md mx-auto">Please enter your registered Full Name and ID Number to initiate the testing session.</p>
+      </div>
+
+      <form id="registration-form" class="space-y-4 max-w-md mx-auto">
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Full Name / ሙሉ ስም</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <input type="text" id="student-name" required class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl py-3 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-600 outline-none transition" placeholder="e.g. Abebe Kebede">
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">ID Number / መለያ ቁጥር</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+              <i class="fa-solid fa-id-card"></i>
+            </span>
+            <input type="text" id="student-id" required class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl py-3 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-600 outline-none transition" placeholder="e.g. AA-87493">
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-emerald-500/20 flex items-center justify-center space-x-2">
+            <span>Start Exam / ፈተናውን ጀምር</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Phase 2: Core Interactive Quiz Frame -->
+    <div id="quiz-card" class="hidden space-y-6">
+      
+      <!-- Top Status Indicators -->
+      <div class="flex justify-between items-center text-sm font-semibold">
+        <span class="text-slate-400">Progress: <span id="current-index-label" class="text-emerald-400">1</span> of 40</span>
+        <button onclick="toggleVoice()" id="narrator-btn" class="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-800 text-slate-300 py-1.5 px-3 rounded-lg flex items-center space-x-2 transition text-xs">
+          <i class="fa-solid fa-volume-high text-emerald-400"></i>
+          <span>Narrate Question (UK)</span>
+        </button>
+      </div>
+
+      <!-- Linear Progress Bar -->
+      <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+        <div id="progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-300" style="width: 2.5%"></div>
+      </div>
+
+      <!-- Main Question Container -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl space-y-6">
+        <!-- Question Stem -->
+        <div class="space-y-3">
+          <span class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Question <span id="question-number">1</span></span>
+          <p id="question-text" class="text-base md:text-lg font-medium text-slate-100 leading-relaxed">Loading question...</p>
+        </div>
+
+        <!-- Dynamic Figure Injection Frame -->
+        <div id="question-figure-container" class="hidden flex justify-center py-4 bg-slate-950 rounded-xl border border-slate-800/60">
+          <!-- Dynamic SVG injected here -->
+        </div>
+
+        <!-- Multiple Choices Options Layout -->
+        <div id="options-container" class="grid grid-cols-1 gap-3">
+          <!-- Dynamic options loaded via Javascript -->
+        </div>
+
+        <!-- Bilingual Detailed Explanations panel -->
+        <div id="explanation-container" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4 animate-fade-in border-l-4 border-l-emerald-500">
+          <div class="flex items-center space-x-2 text-emerald-400 font-semibold text-sm">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Detailed Explanation / ማብራሪያ</span>
+          </div>
+          <div class="space-y-3 text-sm leading-relaxed text-slate-300">
+            <div>
+              <span class="block font-semibold text-xs text-slate-400 uppercase tracking-wider mb-1">English:</span>
+              <p id="explanation-en"></p>
+            </div>
+            <div class="border-t border-slate-900 pt-3">
+              <span class="block font-semibold text-xs text-slate-400 uppercase tracking-wider mb-1">Amharic / አማርኛ:</span>
+              <p id="explanation-am" class="font-normal"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Control Navigation -->
+      <div class="flex justify-between items-center gap-4">
+        <button id="back-btn" onclick="prevQuestion()" class="bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-slate-300 font-semibold py-3 px-6 rounded-xl transition flex items-center space-x-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back</span>
+        </button>
+        <button id="next-btn" onclick="nextQuestion()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold py-3 px-6 rounded-xl transition flex items-center space-x-2">
+          <span>Next / Skip</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Phase 3: Comprehensive Review and Teachers Dashboard -->
+    <div id="dashboard-card" class="hidden space-y-8">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl text-center space-y-6">
+        <div class="inline-flex bg-emerald-500/10 p-4 rounded-full border border-emerald-500/20 text-emerald-400 text-3xl">
+          <i class="fa-solid fa-trophy animate-bounce"></i>
+        </div>
+        
+        <div class="space-y-2">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-100">Exam Submission Review</h2>
+          <p class="text-sm text-slate-400">The grading process is complete. Your results have been compiled successfully.</p>
+        </div>
+
+        <!-- Student Metrics -->
+        <div class="grid grid-cols-2 gap-4 max-w-md mx-auto bg-slate-950 p-4 rounded-xl border border-slate-800 text-left">
+          <div>
+            <span class="block text-xs text-slate-500">Student Name</span>
+            <span id="summary-name" class="font-bold text-slate-200">-</span>
+          </div>
+          <div>
+            <span class="block text-xs text-slate-500">Student ID</span>
+            <span id="summary-id" class="font-bold text-slate-200">-</span>
+          </div>
+        </div>
+
+        <!-- Score Presentation Card -->
+        <div class="max-w-xs mx-auto p-6 bg-slate-950 rounded-2xl border border-slate-800 relative overflow-hidden">
+          <div class="absolute -top-10 -right-10 bg-emerald-500/5 w-32 h-32 rounded-full blur-xl"></div>
+          <span class="text-xs uppercase tracking-widest text-slate-500 font-bold">Your Score</span>
+          <div class="text-5xl font-extrabold text-emerald-400 my-2" id="score-fraction">0/40</div>
+          <div class="text-sm font-semibold text-slate-300" id="score-percentage">0% Correct</div>
+        </div>
+
+        <div class="space-y-3 max-w-md mx-auto">
+          <!-- Submit Score Email button -->
+          <button onclick="emailResults()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-emerald-500/20 flex items-center justify-center space-x-2">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email Score to: mesayferedegn2@gmail.com</span>
+          </button>
+          
+          <button onclick="window.location.reload()" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 text-slate-300 font-semibold py-3 px-6 rounded-xl transition flex items-center justify-center space-x-2">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Retake Exam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Question Audit Log -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-100 flex items-center space-x-2">
+          <i class="fa-solid fa-list-check text-emerald-400"></i>
+          <span>Full Performance Evaluation Log</span>
+        </h3>
+        <div id="performance-log" class="space-y-3">
+          <!-- Items injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="border-t border-slate-900 bg-slate-950 py-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      Addis Ababa Education Bureau &copy; 2026. All mathematical symbols verified to strict grade level curriculum standards.
+    </div>
+  </footer>
+
+  <script>
+    // --- QUESTION DATASET ---
+    const quizQuestions = [
+      {
+        id: 1,
+        question: "If set A = \\(\\{x|x \\in \\mathbb{Z}, -3 \\le x < 2\\}\\) and set B = \\(\\{x|x \\in \\mathbb{W}, x \\le 3\\}\\), what is the intersection set A \\(\\cap\\) B?",
+        options: [
+          "A. \\(\\{-3, -2, -1, 0, 1\\}\\)",
+          "B. \\(\\{0, 1\\}\\)",
+          "C. \\(\\{0, 1, 2\\}\\)",
+          "D. \\(\\{-3, -2, -1, 0, 1, 2, 3\\}\\)"
+        ],
+        answer: 1, // index for B
+        explainEn: "Set A contains integers between -3 and 1 inclusive: \\(\\{-3, -2, -1, 0, 1\\}\\). Set B contains whole numbers less than or equal to 3: \\(\\{0, 1, 2, 3\\}\\). The intersection consists of the elements shared by both sets, which are \\(\\{0, 1\\}\\).",
+        explainAm: "ስብስብ A ከ -3 እስከ 1 ያሉትን ሙሉ ቁጥሮች ይይዛል፡ \\(\\{-3, -2, -1, 0, 1\\}\\)። ስብስብ B ከ 3 ወይም ከዚያ በታች የሆኑ ሙሉ ፖዘቲቭ ቁጥሮችን ይይዛል፡ \\(\\{0, 1, 2, 3\\}\\)። የ A እና B የጋራ ስብስብ (Intersection) \\(\\{0, 1\\}\\) ነው።"
+      },
+      {
+        id: 2,
+        question: "In a class of 40 students, 25 like Mathematics, 18 like Science, and 8 like both subjects. How many students like neither of the two subjects?",
+        options: [
+          "A. 5",
+          "B. 7",
+          "C. 15",
+          "D. 35"
+        ],
+        answer: 0, // A
+        explainEn: "Using set theory: \\(n(M \\cup S) = n(M) + n(S) - n(M \\cap S) = 25 + 18 - 8 = 35\\). The number of students who like neither subject is \\(40 - 35 = 5\\).",
+        explainAm: "በሴት ቲዮሪ ቀመር መሰረት፡ \\(n(M \\cup S) = n(M) + n(S) - n(M \\cap S) = 25 + 18 - 8 = 35\\) ተማሪዎች ቢያንስ አንዱን ትምህርት ይወዳሉ። ስለዚህ ሁለቱንም የማይወዱ ተማሪዎች ብዛት \\(40 - 35 = 5\\) ነው።"
+      },
+      {
+        id: 3,
+        question: "Which of the following statements correctly describes the relationship between the sets of numbers?",
+        options: [
+          "A. Every rational number is an integer.",
+          "B. Every whole number is a natural number.",
+          "C. The set of integers is a subset of the set of rational numbers.",
+          "D. Natural numbers include the element zero."
+        ],
+        answer: 2, // C
+        explainEn: "All integers can be written as fraction \\(a/1\\), which makes them rational numbers. Therefore, the set of integers (\\(\\mathbb{Z}\\)) is a subset of the set of rational numbers (\\(\\mathbb{Q}\\)).",
+        explainAm: "ማንኛውም ሙሉ ቁጥር (integer) በክፍልፋይ መልክ \\(a/1\\) መጻፍ ስለሚችል ረሽናል ቁጥር (rational) ነው። ስለዚህ ሙሉ ቁጥሮች የረሽናል ቁጥሮች ንዑስ ስብስብ (subset) ናቸው።"
+      },
+      {
+        id: 4,
+        question: "Which of the following numbers is an element of the set of rational numbers (\\(\\mathbb{Q}\\)) but NOT an element of the set of integers (\\(\\mathbb{Z}\\))?",
+        options: [
+          "A. -5",
+          "B. 0",
+          "C. 2.75",
+          "D. \\(\\sqrt{16}\\)"
+        ],
+        answer: 2, // C
+        explainEn: "2.75 is a terminating decimal representing the rational number \\(11/4\\), which is not an integer. -5, 0, and \\(\\sqrt{16} = 4\\) are all integers.",
+        explainAm: "2.75 እንደ ክፍልፋይ ሲጻፍ \\(11/4\\) ሲሆን ረሽናል ቁጥር ነው ነገር ግን ሙሉ ቁጥር (integer) አይደለም። -5, 0 እና \\(\\sqrt{16} = 4\\) ሁሉም ሙሉ ቁጥሮች ናቸው።"
+      },
+      {
+        id: 5,
+        question: "Let \\(\\mathbb{N}\\) be the set of natural numbers, \\(\\mathbb{W}\\) be the set of whole numbers, and \\(\\mathbb{Z}\\) be the set of integers. Which relationship is strictly correct?",
+        options: [
+          "A. \\(\\mathbb{N} \\subset \\mathbb{W} \\subset \\mathbb{Z}\\)",
+          "B. \\(\\mathbb{Z} \\subset \\mathbb{W} \\subset \\mathbb{N}\\)",
+          "C. \\(\\mathbb{W} \\cap \\mathbb{Z} = \\mathbb{N}\\)",
+          "D. \\(\\mathbb{W} \\times \\mathbb{N} = \\emptyset\\)"
+        ],
+        answer: 0, // A
+        explainEn: "Natural numbers \\(\\{1, 2, 3, ...\\}\\) are a proper subset of whole numbers \\(\\{0, 1, 2, ...\\}\\), which are a proper subset of integers \\(\\{..., -1, 0, 1, ...\\}\\).",
+        explainAm: "የመቁጠሪያ ቁጥሮች (N) የሙሉ ፖዘቲቭ ቁጥሮች (W) ንዑስ ስብስብ ሲሆኑ፣ እነሱም የሙሉ ቁጥሮች (Z) ንዑስ ስብስብ ናቸው። ስለዚህ \\(\\mathbb{N} \\subset \\mathbb{W} \\subset \\mathbb{Z}\\) ትክክለኛ ግንኙነት ነው።"
+      },
+      {
+        id: 6,
+        question: "Why is the number 0 classified as a whole number but NOT a natural number according to standard Ethiopian curriculum definitions?",
+        options: [
+          "A. Because it represents a negative value.",
+          "B. Because natural numbers are counting numbers starting from 1, while whole numbers include 0.",
+          "C. Because it cannot be written in the form a/b.",
+          "D. Because it is an irrational number."
+        ],
+        answer: 1, // B
+        explainEn: "Natural numbers are used for counting objects, starting from 1. Whole numbers extend natural numbers by including the number 0.",
+        explainAm: "መቁጠሪያ ቁጥሮች (natural numbers) ከ 1 ይጀምራሉ። ሙሉ ፖዘቲቭ ቁጥሮች (whole numbers) ደግሞ ቁጥር 0ን ይጨምራሉ።"
+      },
+      {
+        id: 7,
+        question: "Which of the following subsets of numbers contains ONLY numbers that can be expressed in the form a/b where a, \\(b \\in \\mathbb{Z}\\) and \\(b \\ne 0\\)?",
+        options: [
+          "A. All integers and terminating decimals only.",
+          "B. All rational numbers including whole numbers and integers.",
+          "C. Non-terminating, non-repeating decimals.",
+          "D. Only positive natural numbers."
+        ],
+        answer: 1, // B
+        explainEn: "By definition, any rational number is a number that can be expressed in the form \\(a/b\\) where \\(a\\) and \\(b\\) are integers and \\(b \\ne 0\\). Whole numbers and integers are subcategories of rational numbers.",
+        explainAm: "ረሽናል ቁጥር (rational number) ማለት በክፍልፋይ \\(a/b\\) (\\(b\\) ከ 0 ውጭ በሆኑ ሙሉ ቁጥሮች) መጻፍ የሚችል ቁጥር ነው። ይህም ሙሉ ቁጥሮችንና ፖዘቲቭ ሙሉ ቁጥሮችን ያካትታል።"
+      },
+      {
+        id: 8,
+        question: "If 15% (Rate) of a certain number (Base) is 45 (Percentage), what is the value of the base number?",
+        options: [
+          "A. 300",
+          "B. 250",
+          "C. 200",
+          "D. 150"
+        ],
+        answer: 0, // A
+        explainEn: "The formula is: \\(\\text{Percentage} = \\text{Rate} \\times \\text{Base}\\). Therefore, \\(\\text{Base} = \\text{Percentage} / \\text{Rate} = 45 / 0.15 = 300\\).",
+        explainAm: "ቀመር፡ \\(\\text{መሰረት (Base)} = \\text{ፐርሰንት ውጤት (Percentage)} / \\text{ረቂቅ መጠን (Rate)}\\) => \\(45 / 0.15 = 300\\) ነው።"
+      },
+      {
+        id: 9,
+        question: "Out of 500 residents in a sub-city block in Addis Ababa, 125 residents participated in a voluntary green legacy tree-planting campaign. What rate percent of the residents participated?",
+        options: [
+          "A. 20%",
+          "B. 25%",
+          "C. 30%",
+          "D. 40%"
+        ],
+        answer: 1, // B
+        explainEn: "The percentage rate is \\((\\text{Part} / \\text{Total}) \\times 100 = (125 / 500) \\times 100 = 0.25 \\times 100 = 25\\)%.",
+        explainAm: "የተሳታፊዎች መቶኛ መጠን \\((\\text{ተሳታፊ} / \\text{ጠቅላላ}) \\times 100 = (125 / 500) \\times 100 = 25\\)% ይሆናል።"
+      },
+      {
+        id: 10,
+        question: "The price of a public transport ticket from Megenagna to Tor Hailoch increased from 20 Birr to 25 Birr. What is the percentage increase of the ticket price?",
+        options: [
+          "A. 5%",
+          "B. 20%",
+          "C. 25%",
+          "D. 50%"
+        ],
+        answer: 2, // C
+        explainEn: "Increase amount = \\(25 - 20 = 5\\) Birr. Percentage increase = \\((\\text{Increase} / \\text{Original Price}) \\times 100 = (5 / 20) \\times 100 = 25\\)%.",
+        explainAm: "የዋጋ ጭማሪው መጠን \\(25 - 20 = 5\\) ብር ነው። የዋጋ ጭማሪ መቶኛ = \\((\\text{ጭማሪ} / \\text{የነበረው ዋጋ}) \\times 100 = (5 / 20) \\times 100 = 25\\)% ይሆናል።"
+      },
+      {
+        id: 11,
+        question: "In the rectangular Cartesian coordinate system, if a point P(x, y) has a negative x-coordinate and a positive y-coordinate \\((x < 0, y > 0)\\), in which quadrant does point P lie?",
+        options: [
+          "A. Quadrant I",
+          "B. Quadrant II",
+          "C. Quadrant III",
+          "D. Quadrant IV"
+        ],
+        answer: 1, // B
+        explainEn: "In Quadrant I: \\(x > 0, y > 0\\). In Quadrant II: \\(x < 0, y > 0\\). In Quadrant III: \\(x < 0, y < 0\\). In Quadrant IV: \\(x > 0, y < 0\\). Thus, P lies in Quadrant II.",
+        explainAm: "በመጋጠሚያ ቅንጅት (Cartesian system) ላይ፡- ኳድራንት I \\((+,+)\\)፣ ኳድራንት II \\((-,+)\\)፣ ኳድራንት III \\((-,-)\\)፣ ኳድራንት IV \\((+,-)\\) ናቸው። ስለዚህ ነጥብ P በኳድራንት II ውስጥ ይገኛል።"
+      },
+      {
+        id: 12,
+        question: "A merchant bought 3 kilograms of coffee beans for 400 Birr per kg and 2 kilograms of coffee beans for 500 Birr per kg. He mixed them together. What is the average cost of the mixed coffee per kilogram?",
+        options: [
+          "A. 440 Birr",
+          "B. 450 Birr",
+          "C. 460 Birr",
+          "D. 480 Birr"
+        ],
+        answer: 0, // A
+        explainEn: "Total cost = \\((3 \\times 400) + (2 \\times 500) = 1200 + 1000 = 2200\\) Birr. Total weight = \\(3 + 2 = 5\\) kg. Average cost = \\(2200 / 5 = 440\\) Birr/kg.",
+        explainAm: "ጠቅላላ ወጪ = \\((3 \\times 400) + (2 \\times 500) = 1200 + 1000 = 2200\\) ብር። ጠቅላላ ኪሎግራም = \\(3 + 2 = 5\\) ኪ.ግ. አማካይ ዋጋ = \\(2200 / 5 = 440\\) ብር ይሆናል።"
+      },
+      {
+        id: 13,
+        question: "Which of the following properties uniquely defines a rhombus among all general parallelograms?",
+        options: [
+          "A. Opposite angles are equal in measure.",
+          "B. Opposite sides are parallel to each other.",
+          "C. All four sides are equal in length, and diagonals are perpendicular.",
+          "D. The sum of interior angles is exactly 360 degrees."
+        ],
+        answer: 2, // C
+        explainEn: "While all parallelograms have equal opposite angles and parallel opposite sides, only a rhombus (and a square) has four congruent sides and diagonals that intersect at right angles.",
+        explainAm: "በፓራሌሎግራም ውስጥ ተቃራኒ ማዕዘናት እኩል ቢሆኑም፣ በሮምበስ (rhombus) ውስጥ ግን አራቱም ጎኖች እኩል ርዝመት አላቸው እንዲሁም ዲያጎናሎቻቸው በ 90 ዲግሪ ይቆራረጣሉ።"
+      },
+      {
+        id: 14,
+        question: "A regular hexagon has a perimeter of 54 centimeters. What is the length of each side of this hexagon?",
+        options: [
+          "A. 6 cm",
+          "B. 8 cm",
+          "C. 9 cm",
+          "D. 12 cm"
+        ],
+        answer: 2, // C
+        explainEn: "A regular hexagon has 6 equal sides. \\(\\text{Side length} = \\text{Perimeter} / 6 = 54 / 6 = 9\\) cm.",
+        explainAm: "መደበኛ ባለ ስድስት ጎን (regular hexagon) 6 እኩል ጎኖች አሉት። ስለዚህ የአንዱ ጎን ርዝመት = ዙሪያ / 6 = \\(54 / 6 = 9\\) ሳ.ሜ ይሆናል።"
+      },
+      {
+        id: 15,
+        question: "If the diameter of a circular running path is 14 meters, what is the total circumference of the path? (Take \\(\\pi \\approx 22/7\\))",
+        options: [
+          "A. 22 meters",
+          "B. 44 meters",
+          "C. 88 meters",
+          "D. 154 meters"
+        ],
+        answer: 1, // B
+        explainEn: "The formula for the circumference is: \\(C = \\pi \\times d = (22/7) \\times 14 = 22 \\times 2 = 44\\) meters.",
+        explainAm: "የክብ ዙሪያ ቀመር፡ \\(C = \\pi \\times d\\) ነው። የተሰጠውን ዋጋ ሲተኩ፡ \\((22/7) \\times 14 = 44\\) ሜትር ይሆናል።"
+      },
+      {
+        id: 16,
+        question: "A trapezium has parallel bases of length 12 cm and 18 cm, and a perpendicular height of 8 cm. What is the total area of the trapezium?",
+        options: [
+          "A. 60 \\(\\text{cm}^2\\)",
+          "B. 120 \\(\\text{cm}^2\\)",
+          "C. 240 \\(\\text{cm}^2\\)",
+          "D. 108 \\(\\text{cm}^2\\)"
+        ],
+        answer: 1, // B
+        explainEn: "The area of a trapezium is \\(A = \\frac{1}{2} \\times (a + b) \\times h = \\frac{1}{2} \\times (12 + 18) \\times 8 = \\frac{1}{2} \\times 30 \\times 8 = 120\\) \\(\\text{cm}^2\\).",
+        explainAm: "የትራፒዚየም ስፋት ቀመር፡ \\(A = \\frac{1}{2} \\times (a + b) \\times h\\) ነው። ስለዚህ፡ \\(\\frac{1}{2} \\times (12 + 18) \\times 8 = 120\\) ካሬ ሳ.ሜ ይሆናል።"
+      },
+      {
+        id: 17,
+        question: "Two triangles are guaranteed to be congruent by the Side-Angle-Side (SAS) postulate if:",
+        options: [
+          "A. Any two sides and any one angle of one triangle are equal to those of the other.",
+          "B. Two sides and the included angle of one triangle are equal to the corresponding two sides and included angle of the other.",
+          "C. Three sides of one triangle match three sides of the other.",
+          "D. All three corresponding angles are exactly identical."
+        ],
+        answer: 1, // B
+        explainEn: "The SAS postulate strictly states that the congruent angle must be the 'included angle' (the angle situated between the two congruent sides) for congruence to be guaranteed.",
+        explainAm: "የጎን-ማዕዘን-ጎን (SAS) ድንጋጌ የሚያረጋግጠው ሁለቱ ጎኖችና በመካከላቸው ያለው ማዕዘን (included angle) ከሌላኛው ሶስት ማዕዘን ተጓዳኝ አካላት ጋር እኩል ሲሆኑ ብቻ ነው።"
+      },
+      {
+        id: 18,
+        question: "Which statement is always true regarding the relationship between the similarity and congruence of geometric plane figures?",
+        options: [
+          "A. All similar figures are congruent.",
+          "B. All congruent figures are similar with a scale factor of 1.",
+          "C. Similar figures must have identical corresponding side lengths.",
+          "D. Congruent figures can have different corresponding angle measures."
+        ],
+        answer: 1, // B
+        explainEn: "Congruence is a specific case of similarity. Congruent figures have the exact same shape and size, meaning they are similar with a ratio/scale factor of 1:1.",
+        explainAm: "ኮንግሩዌንት (ተገጣጣሚ) የሆኑ ምስሎች ተመሳሳይ ቅርጽ እና መጠን ስላላቸው፣ የልኬት እጥፍ ድርሻቸው (scale factor) 1 የሆነ ተመሳሳይ ምስሎች ናቸው።"
+      },
+      {
+        id: 19,
+        question: "Consider the following dataset representing test marks of seven Grade 8 students: 12, 15, 10, 15, 18, 9, 14. What are the median and mode of this dataset respectively?",
+        options: [
+          "A. Median = 15, Mode = 15",
+          "B. Median = 14, Mode = 15",
+          "C. Median = 14, Mode = 14",
+          "D. Median = 13, Mode = 15"
+        ],
+        answer: 1, // B
+        explainEn: "First order the dataset: \\(9, 10, 12, 14, 15, 15, 18\\). The median is the middle value, which is 14. The mode is the most frequent value, which is 15.",
+        explainAm: "ውሂቡን በቅደም ተከተል ሲያደራጁ፡ \\(9, 10, 12, 14, 15, 15, 18\\)። መካከለኛው ቁጥር (Median) 14 ሲሆን፣ በብዛት የተደጋገመው ቁጥር (Mode) 15 ነው።"
+      },
+      {
+        id: 20,
+        question: "What is the value of the numerical expression \\(|-7| - |-3| + |-2 \\times 4|\\)?",
+        options: [
+          "A. -4",
+          "B. 6",
+          "C. 12",
+          "D. 18"
+        ],
+        answer: 2, // C
+        explainEn: "Evaluating absolute values: \\(|-7| = 7\\), \\(|-3| = 3\\), and \\(|-2 \\times 4| = |-8| = 8\\). The expression is \\(7 - 3 + 8 = 12\\).",
+        explainAm: "የቁጥሮቹን ፍፁም ዋጋ (absolute value) ስናሰላ፡ \\(|-7| = 7\\)፣ \\(|-3| = 3\\)፣ እና \\(|-2 \\times 4| = |-8| = 8\\) ይሆናል። ስለዚህ፡ \\(7 - 3 + 8 = 12\\) ነው።"
+      },
+      {
+        id: 21,
+        question: "Which of the following mathematical statements correctly shows the descending order of the rational numbers \\(-1/2\\), \\(2/3\\), and \\(-3/4\\)?",
+        options: [
+          "A. \\(-3/4 > -1/2 > 2/3\\)",
+          "B. \\(2/3 > -1/2 > -3/4\\)",
+          "C. \\(2/3 > -3/4 > -1/2\\)",
+          "D. \\(-1/2 > -3/4 > 2/3\\)"
+        ],
+        answer: 1, // B
+        explainEn: "Convert values to decimals for comparison: \\(2/3 \\approx 0.67\\), \\(-1/2 = -0.5\\), and \\(-3/4 = -0.75\\). Since \\(0.67 > -0.5 > -0.75\\), the order is \\(2/3 > -1/2 > -3/4\\).",
+        explainAm: "ቁጥሮቹን ወደ አስርዮሽ ሲቀይሩ፡ \\(2/3 \\approx 0.67\\)፣ \\(-1/2 = -0.5\\)፣ እና \\(-3/4 = -0.75\\) ይሆናሉ። ስለዚህ ትክክለኛው ከትልቅ ወደ ትንሽ ቅደም ተከተል፡ \\(2/3 > -1/2 > -3/4\\) ነው።"
+      },
+      {
+        id: 22,
+        question: "What is the evaluated result of subtracting the rational numbers: \\(3/4 - (-2/5)\\)?",
+        options: [
+          "A. \\(7/20\\)",
+          "B. \\(1/20\\)",
+          "C. \\(23/20\\)",
+          "D. \\(-23/20\\)"
+        ],
+        answer: 2, // C
+        explainEn: "Subtracting a negative is adding: \\(3/4 + 2/5 = \\frac{3 \\times 5 + 2 \\times 4}{20} = \\frac{15 + 8}{20} = 23/20\\).",
+        explainAm: "ኔጌቲቭን መቀነስ ማለት መደመር ነው፡ \\(3/4 + 2/5 = \\frac{15 + 8}{20} = 23/20\\) ይሆናል።"
+      },
+      {
+        id: 23,
+        question: "A student spent \\(1/3\\) of her pocket money on a textbook and \\(2/5\\) of her pocket money on lunch. If she has 80 Birr remaining, how much pocket money did she have originally?",
+        options: [
+          "A. 240 Birr",
+          "B. 300 Birr",
+          "C. 400 Birr",
+          "D. 600 Birr"
+        ],
+        answer: 1, // B
+        explainEn: "Total spent fraction = \\(1/3 + 2/5 = (5+6)/15 = 11/15\\). Remaining fraction = \\(1 - 11/15 = 4/15\\). If \\(4/15 \\times x = 80\\), then \\(x = 80 \\times 15 / 4 = 300\\) Birr.",
+        explainAm: "በአጠቃላይ ያወጣችው እጅፋይ = \\(1/3 + 2/5 = 11/15\\) ነው። የተረፋት እጅፋይ = \\(1 - 11/15 = 4/15\\) ነው። ይህ ደግሞ 80 ብር ከሆነ፡ \\(4/15 \\times x = 80\\) => \\(x = 300\\) ብር ይሆናል።"
+      },
+      {
+        id: 24,
+        question: "Based on standard tables of values for squares of numbers, if \\(2.5^2 = 6.25\\) and \\(2.6^2 = 6.76\\), what is the estimated value of \\(2.54^2\\) using simple linear interpolation?",
+        options: [
+          "A. 6.402",
+          "B. 6.454",
+          "C. 6.512",
+          "D. 6.604"
+        ],
+        answer: 1, // B
+        explainEn: "Using linear interpolation: \\(y = y_1 + \\frac{x - x_1}{x_2 - x_1} \\times (y_2 - y_1)\\). Here \\(y = 6.25 + \\frac{2.54 - 2.5}{2.6 - 2.5} \\times (6.76 - 6.25) = 6.25 + 0.4 \\times 0.51 = 6.25 + 0.204 = 6.454\\).",
+        explainAm: "ሊኒያር ኢንተርፖሌሽንን በመጠቀም፡ \\(6.25 + \\frac{2.54 - 2.5}{2.6 - 2.5} \\times (6.76 - 6.25) = 6.25 + 0.4 \\times 0.51 = 6.454\\) ይሆናል።"
+      },
+      {
+        id: 25,
+        question: "What is the simplified exact value of the expression \\(\\sqrt{144} + \\sqrt{0.49}\\)?",
+        options: [
+          "A. 12.07",
+          "B. 12.7",
+          "C. 19.0",
+          "D. 12.49"
+        ],
+        answer: 1, // B
+        explainEn: "\\(\\sqrt{144} = 12\\) and \\(\\sqrt{0.49} = 0.7\\). Their sum is \\(12 + 0.7 = 12.7\\).",
+        explainAm: "\\(\\sqrt{144} = 12\\) ሲሆን \\(\\sqrt{0.49} = 0.7\\) ነው። ሁለቱ ሲደመሩ፡ \\(12 + 0.7 = 12.7\\) ይሆናል።"
+      },
+      {
+        id: 26,
+        question: "A solid wooden blocks storage chest is built in the perfect shape of a geometric cube. If each edge of the chest measures exactly 0.4 meters, what is the volume of the chest in cubic meters?",
+        options: [
+          "A. \\(0.16\\ \\text{m}^3\\)",
+          "B. \\(0.064\\ \\text{m}^3\\)",
+          "C. \\(0.64\\ \\text{m}^3\\)",
+          "D. \\(0.016\\ \\text{m}^3\\)"
+        ],
+        answer: 1, // B
+        explainEn: "Volume of a cube is \\(V = s^3\\). For \\(s = 0.4\\) meters, \\(V = (0.4)^3 = 0.4 \\times 0.4 \\times 0.4 = 0.064\\) \\(\\text{m}^3\\).",
+        explainAm: "የኩብ መጠን ቀመር \\(V = s^3\\) ነው። ጎኑ \\(0.4\\) ሜትር ከሆነ፣ \\(V = (0.4)^3 = 0.064\\) ኩብ ሜትር ይሆናል።"
+      },
+      {
+        id: 27,
+        question: "What is the solution set for the linear algebraic inequality \\(3x - 5 \\ge 5x + 7\\) over the set of rational numbers?",
+        options: [
+          "A. \\(\\{x|x \\le -6\\}\\)",
+          "B. \\(\\{x|x \\ge -6\\}\\)",
+          "C. \\(\\{x|x \\le 1\\}\\)",
+          "D. \\(\\{x|x \\ge 6\\}\\)"
+        ],
+        answer: 0, // A
+        explainEn: "Rearranging the inequality: \\(3x - 5x \\ge 7 + 5 \\implies -2x \\ge 12\\). Dividing by -2 reverses the inequality sign: \\(x \\le -6\\).",
+        explainAm: "ኢ-ኩልነትን ስናቀናጅ፡ \\(3x - 5x \\ge 7 + 5 \\implies -2x \\ge 12\\)። በ -2 ስናካፍል ምልክቱ ይቀየራል፡ \\(x \\le -6\\) ይሆናል።"
+      },
+      {
+        id: 28,
+        question: "Chala's age is 4 years more than twice the age of Aster. If the sum of their ages is 28 years, how old is Aster?",
+        options: [
+          "A. 8 years old",
+          "B. 10 years old",
+          "C. 12 years old",
+          "D. 20 years old"
+        ],
+        answer: 0, // A
+        explainEn: "Let Aster's age be \\(A\\). Chala's age is \\(2A + 4\\). Given \\(A + (2A + 4) = 28 \\implies 3A + 4 = 28 \\implies 3A = 24 \\implies A = 8\\). Aster is 8 years old.",
+        explainAm: "የአስቴር ዕድሜ \\(A\\) ይሁን። የጫላ ዕድሜ \\(2A + 4\\) ይሆናል። የሁለቱም ድምር \\(A + 2A + 4 = 28 \\implies 3A = 24 \\implies A = 8\\) (አስቴር 8 ዓመቷ ነው)።"
+      },
+      {
+        id: 29,
+        question: "Two polygons are strictly mathematically similar if and only if which of the following conditions is fully satisfied?",
+        options: [
+          "A. Their corresponding areas are completely equal.",
+          "B. Their corresponding angles are congruent and their corresponding sides are proportional.",
+          "C. They have the exact same number of diagonals.",
+          "D. Their corresponding perimeters are equal."
+        ],
+        answer: 1, // B
+        explainEn: "By mathematical definition, geometric similarity requires all corresponding angles to be equal and all corresponding sides to maintain a constant proportional ratio.",
+        explainAm: "ሁለት ፖሊጎኖች ተመሳሳይ (similar) የሚባሉት ተጓዳኝ ማዕዘናቶቻቸው እኩል ሲሆኑ እና ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) ሲሆኑ ብቻ ነው።"
+      },
+      {
+        id: 30,
+        question: "The scale factor of two similar rectangular billboard prints is \\(k = 3/5\\). If the surface area of the larger billboard is 150 square meters, what is the surface area of the smaller billboard?",
+        options: [
+          "A. \\(54\\ \\text{m}^2\\)",
+          "B. 90 \\(\\text{m}^2\\)",
+          "C. 45 \\(\\text{m}^2\\)",
+          "D. 250 \\(\\text{m}^2\\)"
+        ],
+        answer: 0, // A
+        explainEn: "The ratio of the areas of similar figures is the square of their scale factor: \\(\\text{Area Ratio} = k^2 = (3/5)^2 = 9/25\\). Therefore, \\(\\text{Smaller Area} = 150 \\times (9/25) = 6 \\times 9 = 54\\) \\(\\text{m}^2\\).",
+        explainAm: "የተመሳሳይ ምስሎች ስፋት ጥምርታ የልኬቱ ስኩዌር እጥፍ ነው፡ \\(k^2 = 9/25\\)። ስለዚህ የትንሹ ስፋት = \\(150 \\times (9/25) = 54\\) ካሬ ሜትር ይሆናል።"
+      },
+      {
+        id: 31,
+        question: "In a right-angled triangle, the altitude drawn to the hypotenuse divides the hypotenuse into two segments of lengths 4 cm and 9 cm. According to the Euclidean theorem, what is the length of this altitude?",
+        options: [
+          "A. 5 cm",
+          "B. 6 cm",
+          "C. 6.5 cm",
+          "D. 36 cm"
+        ],
+        answer: 1, // B
+        explainEn: "By the Euclidean geometric mean theorem: \\(h^2 = p \\times q\\), where \\(p\\) and \\(q\\) are the segments of the hypotenuse. Thus, \\(h^2 = 4 \\times 9 = 36 \\implies h = 6\\) cm.",
+        explainAm: "በዩክሊድ የጂኦሜትሪክ አማካይ ቲዮረም መሰረት፡ \\(h^2 = p \\times q\\) (የጎኖቹ ክፍልፋይ ውጤት)። ስለዚህ፡ \\(h^2 = 4 \\times 9 = 36 \\implies h = 6\\) ሳ.ሜ ይሆናል።"
+      },
+      {
+        id: 32,
+        question: "What is the exact sum of the interior angles of a convex polygon that has exactly 8 sides (an octagon)?",
+        options: [
+          "A. 720 degrees",
+          "B. 900 degrees",
+          "C. 1080 degrees",
+          "D. 1440 degrees"
+        ],
+        answer: 2, // C
+        explainEn: "The formula for the sum of interior angles of an n-sided polygon is \\((n - 2) \\times 180\\) degrees. For an octagon (n = 8): \\((8 - 2) \\times 180 = 6 \\times 180 = 1080\\) degrees.",
+        explainAm: "የውስጠኛ ማዕዘናት ድምር ቀመር፡ \\((n - 2) \\times 180\\) ዲግሪ ነው። ለስምንት ጎን (n = 8)፡ \\((8 - 2) \\times 180 = 1080\\) ዲግሪ ይሆናል።"
+      },
+      {
+        id: 33,
+        question: "If a central angle of a circle measures exactly 84 degrees, what is the degree measure of the intercepted arc subtended by this central angle?",
+        options: [
+          "A. 42 degrees",
+          "B. 84 degrees",
+          "C. 168 degrees",
+          "D. 276 degrees"
+        ],
+        answer: 1, // B
+        explainEn: "By definition, the measure of a central angle is equal to the degree measure of its intercepted arc.",
+        explainAm: "በትርጓሜ መሰረት፣ የማዕከላዊ ማዕዘን (central angle) ልኬት እሱ ከሚቆርጠው የክብ ቅስት (intercepted arc) ልኬት ጋር ሁልጊዜ እኩል ነው። ስለዚህ 84 ዲግሪ ነው።"
+      },
+      {
+        id: 34,
+        question: "An inscribed angle and a central angle intercept the very same arc on a circle. If the inscribed angle measures 35 degrees, what is the measure of the central angle?",
+        options: [
+          "A. 17.5 degrees",
+          "B. 35 degrees",
+          "C. 70 degrees",
+          "D. 140 degrees"
+        ],
+        answer: 2, // C
+        explainEn: "The measure of a central angle is exactly twice the measure of an inscribed angle that intercepts the same arc: \\(\\text{Central Angle} = 2 \\times 35 = 70\\) degrees.",
+        explainAm: "የማዕከላዊ ማዕዘን ልኬት ተመሳሳይ ቅስት ላይ ካረፈው የውስጠኛ ማዕዘን (inscribed angle) ልኬት እጥፍ ነው፡ \\(2 \\times 35 = 70\\) ዲግሪ ይሆናል።"
+      },
+      {
+        id: 35,
+        question: "A circle has a total circumference of 360 cm. What is the length of an intercepted arc that corresponds to a central angle of 60 degrees?",
+        options: [
+          "A. 30 cm",
+          "B. 60 cm",
+          "C. 120 cm",
+          "D. 180 cm"
+        ],
+        answer: 1, // B
+        explainEn: "The formula for arc length is: \\(L = (\\theta / 360) \\times C\\). For \\(\\theta = 60\\) degrees and \\(C = 360\\) cm: \\(L = (60 / 360) \\times 360 = 60\\) cm.",
+        explainAm: "የቅስት ርዝመት ቀመር፡ \\(L = (\\theta / 360) \\times C\\) ነው። ስለዚህ፡ \\((60 / 360) \\times 360 = 60\\) ሳ.ሜ ይሆናል።"
+      },
+      {
+        id: 36,
+        question: "According to Euler's formula for convex polyhedrons (V - E + F = 2), if a solid prism has 6 faces and 8 vertices, how many edges does it contain?",
+        options: [
+          "A. 10 edges",
+          "B. 12 edges",
+          "C. 14 edges",
+          "D. 16 edges"
+        ],
+        answer: 1, // B
+        explainEn: "Using Euler's formula: \\(V - E + F = 2 \\implies 8 - E + 6 = 2 \\implies 14 - E = 2 \\implies E = 12\\).",
+        explainAm: "በዩለር ቀመር መሰረት፡ \\(V - E + F = 2\\) ነው። የተሰጠውን ዋጋ ሲተኩ፡ \\(8 - E + 6 = 2 \\implies E = 12\\) (12 ጠርዞች) ይሆናል።"
+      },
+      {
+        id: 37,
+        question: "A right circular cylinder has a base radius of 3 cm and a height of 7 cm. Using \\(\\pi = 22/7\\), what is the total volume of this cylinder?",
+        options: [
+          "A. 66 \\(\\text{cm}^3\\)",
+          "B. 198 \\(\\text{cm}^3\\)",
+          "C. 462 \\(\\text{cm}^3\\)",
+          "D. 1386 \\(\\text{cm}^3\\)"
+        ],
+        answer: 1, // B
+        explainEn: "Volume of cylinder: \\(V = \\pi \\times r^2 \\times h = (22/7) \\times 3^2 \\times 7 = 22 \\times 9 = 198\\) \\(\\text{cm}^3\\).",
+        explainAm: "የሳይሊንደር መጠን ቀመር፡ \\(V = \\pi \\times r^2 \\times h\\) ነው። የተሰጠውን ዋጋ ሲተኩ፡ \\((22/7) \\times 9 \\times 7 = 198\\) ኪዩቢክ ሳ.ሜ ይሆናል።"
+      },
+      {
+        id: 38,
+        question: "A right rectangular prism has a length of 5 cm, a width of 4 cm, and a height of 10 cm. What is the total surface area of this solid prism?",
+        options: [
+          "A. 200 \\(\\text{cm}^2\\)",
+          "B. 220 \\(\\text{cm}^2\\)",
+          "C. 240 \\(\\text{cm}^2\\)",
+          "D. 400 \\(\\text{cm}^2\\)"
+        ],
+        answer: 1, // B
+        explainEn: "Surface Area of a prism: \\(SA = 2 \\times (lw + lh + wh) = 2 \\times (5 \\times 4 + 5 \\times 10 + 4 \\times 10) = 2 \\times (20 + 50 + 40) = 2 \\times 110 = 220\\) \\(\\text{cm}^2\\).",
+        explainAm: "የቀኝ ማዕዘን ፕሪዝም ጠቅላላ ገጽ ስፋት ቀመር፡ \\(2 \\times (lw + lh + wh)\\) ነው። እሴቶቹን ሲተኩ፡ \\(2 \\times (20 + 50 + 40) = 220\\) ካሬ ሳ.ሜ ይሆናል።"
+      },
+      {
+        id: 39,
+        question: "Consider a standard cubic die numbered 1 to 6 rolled together with a random choice from the pie chart shown in Figure 2. If you spin a fair pointer on the pie chart, the probability of selecting Avocado juice is 50% (1/2). What is the joint probability of rolling an even number on the die AND selecting Avocado juice on the pie chart?",
+        options: [
+          "A. 1/2",
+          "B. 1/4",
+          "C. 1/6",
+          "D. 1/12"
+        ],
+        answer: 1, // B
+        explainEn: "The probability of rolling an even number on a 6-sided die {2, 4, 6} is \\(3/6 = 1/2\\). The probability of choosing Avocado juice is \\(1/2\\). Since these events are independent, their joint probability is \\(1/2 \\times 1/2 = 1/4\\).",
+        explainAm: "በኩብ ዳይስ ላይ እኩል ቁጥር የማግኘት እድል \\(3/6 = 1/2\\) ነው። አቮካዶ ጁስ የማግኘት ዕድል ደግሞ \\(1/2\\) ነው። ሁለቱም ራሳቸውን የቻሉ ሁነቶች ስለሆኑ ጥምር ዕድላቸው፡ \\(1/2 \\times 1/2 = 1/4\\) ይሆናል።",
+        // NATIVE HIGH-QUALITY SVG OF FIGURE 2: JUICE PIE CHART
+        figureHtml: `
+        <div class="flex flex-col items-center p-2 w-full max-w-sm">
+          <span class="text-xs font-bold text-slate-400 mb-2">Figure 2: Juice Preference Pie Chart</span>
+          <svg viewBox="0 0 260 260" class="w-64 h-64 drop-shadow-xl overflow-visible">
+            <!-- Avocado Juice Slice (50% - Right half, 180 degrees from 270deg to 90deg clockwise) -->
+            <path d="M 130 130 L 130 30 A 100 100 0 0 1 130 230 Z" fill="#4ade80" stroke="#0f172a" stroke-width="2" />
+            <!-- Papaya Juice Slice (20% - 72 degrees from 90deg to 162deg clockwise) -->
+            <path d="M 130 130 L 130 230 A 100 100 0 0 1 34.8 160.9 Z" fill="#f97316" stroke="#0f172a" stroke-width="2" />
+            <!-- Mixed-Juice Slice (20% - 72 degrees from 162deg to 234deg clockwise) -->
+            <path d="M 130 130 L 34.8 160.9 A 100 100 0 0 1 71.2 49 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2" />
+            <!-- Apple Juice Slice (10% - 36 degrees from 234deg to 270deg clockwise) -->
+            <path d="M 130 130 L 71.2 49 A 100 100 0 0 1 130 30 Z" fill="#eab308" stroke="#0f172a" stroke-width="2" />
+            
+            <!-- Slice Labels (Placed with precise polar coordinates) -->
+            <!-- Avocado label -->
+            <text x="185" y="125" fill="#0f172a" font-weight="bold" font-size="9" text-anchor="middle">AVOCADO</text>
+            <text x="185" y="137" fill="#0f172a" font-weight="bold" font-size="9" text-anchor="middle">JUICE</text>
+            <text x="185" y="149" fill="#0f172a" font-size="8.5" text-anchor="middle">(50%)</text>
+            
+            <!-- Papaya label -->
+            <text x="90" y="185" fill="#ffffff" font-weight="bold" font-size="8" text-anchor="middle">PAPAYA JUICE</text>
+            <text x="90" y="195" fill="#ffffff" font-size="7.5" text-anchor="middle">(20%)</text>
+            
+            <!-- Mixed Juice label -->
+            <text x="75" y="110" fill="#ffffff" font-weight="bold" font-size="8" text-anchor="middle">MIXED-JUICE</text>
+            <text x="75" y="120" fill="#ffffff" font-size="7.5" text-anchor="middle">(20%)</text>
+            
+            <!-- Apple Juice label -->
+            <text x="100" y="60" fill="#0f172a" font-weight="bold" font-size="8.5" text-anchor="middle">APPLE</text>
+            <text x="100" y="70" fill="#0f172a" font-weight="bold" font-size="8.5" text-anchor="middle">10%</text>
+
+            <!-- Center Pin decoration -->
+            <circle cx="130" cy="130" r="4" fill="#ffffff" />
+          </svg>
+        </div>`
+      },
+      {
+        id: 40,
+        question: "Look carefully at the graph of the linear equation plotted in the Cartesian coordinate system in Figure 1. Based on the given line L, the slope is computed as \\(m = 2\\), the Y-intercept is at \\((0, -4)\\), and the X-intercept is at \\((2, 0)\\). What is the correct standard equation of this line L in slope-intercept form?",
+        options: [
+          "A. \\(y = -4x + 2\\)",
+          "B. \\(y = 2x + 4\\)",
+          "C. \\(y = 2x - 4\\)",
+          "D. \\(y = 1/2x - 4\\)"
+        ],
+        answer: 2, // C
+        explainEn: "The slope-intercept form is \\(y = mx + b\\), where \\(m\\) is the slope and \\(b\\) is the y-intercept. Given \\(m = 2\\) and \\(b = -4\\), the equation is \\(y = 2x - 4\\).",
+        explainAm: "የመስመር ቀመር ፎርሙላ፡ \\(y = mx + b\\) ሲሆን፣ \\(m\\) ስሎፕ (ረገጻ) እና \\(b\\) ደግሞ የ y-intercept (ማቋረጫ ነጥብ) ነው። እሴቶቹን ሲተኩ፡ \\(y = 2x - 4\\) ይሆናል።",
+        // NATIVE HIGH-QUALITY SVG OF FIGURE 1: CARTESIAN GRAPH WITH ALL ORIGINAL DETAILS
+        figureHtml: `
+        <div class="flex flex-col items-center p-2 w-full max-w-lg">
+          <span class="text-xs font-bold text-slate-400 mb-2">Figure 1: Cartesian coordinate grid showing line L with its intercepts</span>
+          <svg viewBox="0 0 540 300" class="w-full bg-slate-900 border border-slate-800 rounded-xl overflow-visible shadow-inner">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+              </marker>
+              <marker id="blue-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+
+            <!-- Shaded Areas of QI1 (+,+) and QIII3 (-,-) exactly as in exam PDF -->
+            <rect x="270" y="20" width="240" height="120" fill="#38bdf8" fill-opacity="0.08" />
+            <rect x="30" y="140" width="240" height="120" fill="#38bdf8" fill-opacity="0.08" />
+
+            <!-- Grid Lines (Scale: 1 unit = 20 pixels) -->
+            <!-- Vertical grid lines -->
+            <path d="M 50 20 L 50 260 M 70 20 L 70 260 M 90 20 L 90 260 M 110 20 L 110 260 M 130 20 L 130 260 M 150 20 L 150 260 M 170 20 L 170 260 M 190 20 L 190 260 M 210 20 L 210 260 M 230 20 L 230 260 M 250 20 L 250 260 M 290 20 L 290 260 M 310 20 L 310 260 M 330 20 L 330 260 M 350 20 L 350 260 M 370 20 L 370 260 M 390 20 L 390 260 M 410 20 L 410 260 M 430 20 L 430 260 M 450 20 L 450 260 M 470 20 L 470 260 M 490 20 L 490 260" stroke="#334155" stroke-width="0.5" stroke-dasharray="2,2" />
+            <!-- Horizontal grid lines -->
+            <path d="M 30 40 L 510 40 M 30 60 L 510 60 M 30 80 L 510 80 M 30 100 L 510 100 M 30 120 L 510 120 M 30 160 L 510 160 M 30 180 L 510 180 M 30 200 L 510 200 M 30 220 L 510 220 M 30 240 L 510 240" stroke="#334155" stroke-width="0.5" stroke-dasharray="2,2" />
+
+            <!-- Coordinate Axes -->
+            <line x1="20" y1="140" x2="520" y2="140" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+            <line x1="270" y1="280" x2="270" y2="20" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+
+            <!-- Axis Labels -->
+            <text x="525" y="144" fill="#94a3b8" font-weight="bold" font-size="12">X</text>
+            <text x="282" y="22" fill="#94a3b8" font-weight="bold" font-size="12">Y</text>
+
+            <!-- Origin Label -->
+            <text x="252" y="135" fill="#94a3b8" font-size="10">(0,0)</text>
+
+            <!-- Grid Numbers (X-axis) -->
+            <text x="150" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">-6</text>
+            <text x="170" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">-5</text>
+            <text x="190" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">-4</text>
+            <text x="210" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">-3</text>
+            <text x="230" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">-2</text>
+            <text x="250" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">-1</text>
+            <text x="290" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">1</text>
+            <text x="310" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">2</text>
+            <text x="330" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">3</text>
+            <text x="350" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">4</text>
+            <text x="370" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">5</text>
+            <text x="390" y="155" fill="#94a3b8" font-size="10" text-anchor="middle">6</text>
+
+            <!-- Grid Numbers (Y-axis) -->
+            <text x="282" y="44" fill="#94a3b8" font-size="10">6</text>
+            <text x="282" y="64" fill="#94a3b8" font-size="10">4</text>
+            <text x="282" y="84" fill="#94a3b8" font-size="10">3</text>
+            <text x="282" y="104" fill="#94a3b8" font-size="10">2</text>
+            <text x="282" y="124" fill="#94a3b8" font-size="10">1</text>
+            <text x="282" y="164" fill="#94a3b8" font-size="10">-1</text>
+            <text x="282" y="184" fill="#94a3b8" font-size="10">-2</text>
+            <text x="282" y="204" fill="#94a3b8" font-size="10">-3</text>
+            <text x="282" y="224" fill="#94a3b8" font-size="10">-4</text>
+            <text x="282" y="244" fill="#94a3b8" font-size="10">-5</text>
+            <text x="282" y="264" fill="#94a3b8" font-size="10">-6</text>
+
+            <!-- Quadrant Headers with Signs -->
+            <text x="140" y="60" fill="#94a3b8" font-weight="bold" font-size="11">Q2 (-,+)</text>
+            <text x="400" y="60" fill="#38bdf8" font-weight="bold" font-size="11">QI1 (+,+)</text>
+            <text x="140" y="220" fill="#38bdf8" font-weight="bold" font-size="11">QI13 (-,-)</text>
+            <text x="400" y="220" fill="#94a3b8" font-weight="bold" font-size="11">QI14 (+,-)</text>
+
+            <!-- The Line L (Passing mathematically through (2,0) and (0,-4)) -->
+            <!-- x-intercept (2,0) is at screen x=310, y=140 -->
+            <!-- y-intercept (0,-4) is at screen x=270, y=220 -->
+            <!-- Calculated screen coordinates using slope:
+                 At x=-1 (screen x=250), y=-6 (screen y=260)
+                 At x=5  (screen x=370), y=6  (screen y=20)
+            -->
+            <line x1="250" y1="260" x2="370" y2="20" stroke="#38bdf8" stroke-width="3" marker-end="url(#blue-arrow)" marker-start="url(#blue-arrow)" />
+            <text x="380" y="15" fill="#38bdf8" font-weight="bold" font-size="12">L</text>
+
+            <!-- Intercept Markers -->
+            <!-- X-intercept -->
+            <circle cx="310" cy="140" r="5" fill="#22c55e" />
+            <text x="320" y="132" fill="#22c55e" font-weight="bold" font-size="10">X-intercept (2, 0)</text>
+
+            <!-- Y-intercept -->
+            <circle cx="270" cy="220" r="5" fill="#22c55e" />
+            <text x="282" y="232" fill="#22c55e" font-weight="bold" font-size="10">Y-intercept (0, -4)</text>
+
+            <!-- Slope Calculation Label exactly as PDF -->
+            <rect x="300" y="35" width="180" height="30" fill="#1e293b" stroke="#334155" rx="5" />
+            <text x="310" y="54" fill="#38bdf8" font-size="10" font-family="monospace">m = (0 - (-4)) / (2 - 0) = 4/2 = 2</text>
+          </svg>
+        </div>`
+      }
+    ];
+
+    // --- APP STATE ---
+    let currentQuestionIndex = 0;
+    let studentResponses = Array(quizQuestions.length).fill(null);
+    let isQuestionGraded = Array(quizQuestions.length).fill(false);
+    let countdownTimer = null;
+    let secondsRemaining = 3600; // 60 minutes
+    let isNarratorSpeaking = false;
+    let studentName = "";
+    let studentID = "";
+
+    // --- DOM ELEMENT REFERENCES ---
+    const regCard = document.getElementById('registration-card');
+    const quizCard = document.getElementById('quiz-card');
+    const dashCard = document.getElementById('dashboard-card');
+    const regForm = document.getElementById('registration-form');
+    
+    const timerElem = document.getElementById('timer');
+    const qNumLabel = document.getElementById('question-number');
+    const qTextLabel = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const progressBar = document.getElementById('progress-bar');
+    const currentIdxLabel = document.getElementById('current-index-label');
+    const figureContainer = document.getElementById('question-figure-container');
+    
+    const explanationPanel = document.getElementById('explanation-container');
+    const explanationEnText = document.getElementById('explanation-en');
+    const explanationAmText = document.getElementById('explanation-am');
+    
+    const backBtn = document.getElementById('back-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const narratorBtn = document.getElementById('narrator-btn');
+
+    // --- EVENT LISTENERS ---
+    regForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      studentName = document.getElementById('student-name').value.trim();
+      studentID = document.getElementById('student-id').value.trim();
+      
+      regCard.classList.add('hidden');
+      quizCard.classList.remove('hidden');
+      
+      startExamSession();
+    });
+
+    // --- EXAM CONTROL FLOW ---
+    function startExamSession() {
+      currentQuestionIndex = 0;
+      secondsRemaining = 3600; // reset
+      renderQuestion(currentQuestionIndex);
+      startTimer();
+    }
+
+    function startTimer() {
+      countdownTimer = setInterval(() => {
+        if (secondsRemaining <= 0) {
+          clearInterval(countdownTimer);
+          forceSubmitExam();
+        } else {
+          secondsRemaining--;
+          const minutes = Math.floor(secondsRemaining / 60);
+          const seconds = secondsRemaining % 60;
+          timerElem.textContent = `Time: ${minutes}m ${seconds < 10 ? '0' : ''}${seconds}s`;
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(index) {
+      // Clear voices if running
+      window.speechSynthesis.cancel();
+      isNarratorSpeaking = false;
+      narratorBtn.innerHTML = `<i class="fa-solid fa-volume-high text-emerald-400"></i><span>Narrate Question (UK)</span>`;
+
+      const q = quizQuestions[index];
+      
+      // Update metadata
+      qNumLabel.textContent = q.id;
+      qTextLabel.innerHTML = q.question;
+      currentIdxLabel.textContent = q.id;
+      
+      // Calculate progress width
+      const progressPercent = ((index + 1) / quizQuestions.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Inject Native SVG Figures dynamically if provided
+      if (q.figureHtml) {
+        figureContainer.innerHTML = q.figureHtml;
+        figureContainer.classList.remove('hidden');
+      } else {
+        figureContainer.innerHTML = '';
+        figureContainer.classList.add('hidden');
+      }
+
+      // Update Back Button state
+      if (index === 0) {
+        backBtn.classList.add('opacity-50', 'pointer-events-none');
+      } else {
+        backBtn.classList.remove('opacity-50', 'pointer-events-none');
+      }
+
+      // Update Next/Skip button label
+      if (index === quizQuestions.length - 1) {
+        nextBtn.innerHTML = `<span>Submit Exam / ጨርስ</span> <i class="fa-solid fa-square-check text-emerald-300"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>Next / Skip</span> <i class="fa-solid fa-arrow-right"></i>`;
+      }
+
+      // Render Options
+      optionsContainer.innerHTML = '';
+      const selectedAns = studentResponses[index];
+      const isGraded = isQuestionGraded[index];
+
+      q.options.forEach((opt, oIndex) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = "w-full text-left p-4 rounded-xl border text-sm font-medium transition duration-150 flex items-center justify-between ";
+        button.innerHTML = `<span>${opt}</span><span class="icon-holder"></span>`;
+
+        if (!isGraded) {
+          // Normal State - Hover effect
+          button.className += " bg-slate-950 border-slate-800 text-slate-200 hover:border-emerald-500 hover:bg-slate-900";
+          button.onclick = () => selectOption(index, oIndex);
+        } else {
+          // Graded State - Interactive Highlights
+          button.classList.add('cursor-default');
+          if (oIndex === q.answer) {
+            // This is the correct choice
+            button.className += " bg-emerald-500/10 border-emerald-500 text-emerald-400 font-semibold";
+            button.querySelector('.icon-holder').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>`;
+          } else if (oIndex === selectedAns && selectedAns !== q.answer) {
+            // Selected Wrong Choice
+            button.className += " bg-red-500/10 border-red-500 text-red-400";
+            button.querySelector('.icon-holder').innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400 text-lg"></i>`;
+          } else {
+            button.className += " bg-slate-950/40 border-slate-900 text-slate-500";
+          }
+        }
+        optionsContainer.appendChild(button);
+      });
+
+      // Render Explanation if graded
+      if (isGraded) {
+        explanationEnText.innerHTML = q.explainEn;
+        explanationAmText.innerHTML = q.explainAm;
+        explanationPanel.classList.remove('hidden');
+      } else {
+        explanationPanel.classList.add('hidden');
+      }
+
+      // Re-trigger MathJax to typeset newly rendered markup
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function selectOption(qIndex, optionIndex) {
+      studentResponses[qIndex] = optionIndex;
+      isQuestionGraded[qIndex] = true;
+      renderQuestion(qIndex);
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion(currentQuestionIndex);
+      } else {
+        // Submit triggered
+        showFinalDashboard();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion(currentQuestionIndex);
+      }
+    }
+
+    function forceSubmitExam() {
+      alert("Time limit reached! Your current selections have been automatically evaluated.");
+      showFinalDashboard();
+    }
+
+    // --- GRADE & DASHBOARD GENERATION ---
+    function showFinalDashboard() {
+      clearInterval(countdownTimer);
+      window.speechSynthesis.cancel();
+
+      quizCard.classList.add('hidden');
+      dashCard.classList.remove('hidden');
+
+      // Compute performance metrics
+      let correctAnswers = 0;
+      quizQuestions.forEach((q, index) => {
+        if (studentResponses[index] === q.answer) {
+          correctAnswers++;
+        }
+      });
+
+      const percentage = Math.round((correctAnswers / quizQuestions.length) * 100);
+
+      // Populate student details
+      document.getElementById('summary-name').textContent = studentName;
+      document.getElementById('summary-id').textContent = studentID;
+      document.getElementById('score-fraction').textContent = `${correctAnswers}/40`;
+      document.getElementById('score-percentage').textContent = `${percentage}% Correct`;
+
+      // Build audit list
+      const logContainer = document.getElementById('performance-log');
+      logContainer.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const studentChoiceIndex = studentResponses[idx];
+        const isCorrect = studentChoiceIndex === q.answer;
+
+        const auditItem = document.createElement('div');
+        auditItem.className = `p-4 rounded-xl border ${isCorrect ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-red-500/5 border-red-500/20'} space-y-3`;
+        
+        let choiceText = studentChoiceIndex !== null ? q.options[studentChoiceIndex] : "No selection / skipped";
+        let correctOptionText = q.options[q.answer];
+
+        auditItem.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex-grow">
+              <span class="text-xs font-semibold uppercase tracking-wider ${isCorrect ? 'text-emerald-400' : 'text-red-400'}">Question ${q.id}</span>
+              <p class="text-sm font-medium text-slate-200 mt-1">${q.question}</p>
+            </div>
+            <span class="flex-shrink-0 text-lg">
+              ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : '<i class="fa-solid fa-circle-xmark text-red-400"></i>'}
+            </span>
+          </div>
+
+          <!-- Injected Figure inside dashboard log if available -->
+          ${q.figureHtml ? `<div class="p-2 bg-slate-950 rounded-lg flex justify-center border border-slate-800/50">${q.figureHtml}</div>` : ''}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs border-t border-slate-800/50 pt-2 text-slate-400 font-medium">
+            <div><span class="font-bold text-slate-500">Your Selection:</span> <span class="${isCorrect ? 'text-emerald-400' : 'text-red-300'}">${choiceText}</span></div>
+            <div><span class="font-bold text-slate-500">Correct Answer:</span> <span class="text-emerald-400 font-bold">${correctOptionText}</span></div>
+          </div>
+        `;
+        logContainer.appendChild(auditItem);
+      });
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    // --- INTEGRATED EMAIL FUNCTIONALITY ---
+    function emailResults() {
+      let correctCount = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (studentResponses[idx] === q.answer) {
+          correctCount++;
+        }
+      });
+      const percent = Math.round((correctCount / quizQuestions.length) * 100);
+
+      const recipient = "mesayferedegn2@gmail.com";
+      const subject = `Grade 8 Math Exam Results - ${studentName} (ID: ${studentID})`;
+      
+      let bodyText = `Dear Teacher,\n\nHerewith are the verified Grade 8 Mathematics PSLE Model Exam results for:\n`;
+      bodyText += `Student Name: ${studentName}\n`;
+      bodyText += `Student ID: ${studentID}\n`;
+      bodyText += `Grade Score: ${correctCount} / 40 (${percent}%)\n\n`;
+      bodyText += `--- QUESTION LOG ---\n`;
+      
+      quizQuestions.forEach((q, idx) => {
+        const studentAns = studentResponses[idx];
+        const isCorrect = studentAns === q.answer;
+        const cleanQuestion = q.question.replace(/\\/g, '').replace(/\(/g, '').replace(/\)/g, '');
+        bodyText += `Question ${q.id}: ${isCorrect ? 'CORRECT' : 'WRONG'}\n`;
+        bodyText += `- Student answer index: ${studentAns !== null ? studentAns : 'SKIPPED'}\n`;
+        bodyText += `- Correct index: ${q.answer}\n\n`;
+      });
+      
+      bodyText += `Generated via Interactive Portal.`;
+
+      const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      window.location.href = mailtoLink;
+    }
+
+    // --- BRITISH VOICE NARRATOR ENGINE ---
+    function toggleVoice() {
+      if ('speechSynthesis' in window) {
+        if (isNarratorSpeaking) {
+          window.speechSynthesis.cancel();
+          isNarratorSpeaking = false;
+          narratorBtn.innerHTML = `<i class="fa-solid fa-volume-high text-emerald-400"></i><span>Narrate Question (UK)</span>`;
+        } else {
+          const currentQuestion = quizQuestions[currentQuestionIndex];
+          // Strip mathematical syntax wrappers for a smoother reading flow
+          let readText = currentQuestion.question.replace(/\\/g, '').replace(/\(/g, '').replace(/\)/g, '').replace(/\{/g, '').replace(/\}/g, '');
+          
+          if (isQuestionGraded[currentQuestionIndex]) {
+            let cleanExplain = currentQuestion.explainEn.replace(/\\/g, '').replace(/\(/g, '').replace(/\)/g, '');
+            readText += ". Detailed explanation is as follows. " + cleanExplain;
+          }
+
+          const utterance = new SpeechSynthesisUtterance(readText);
+          
+          // Match British voice if available
+          const voices = window.speechSynthesis.getVoices();
+          const britishVoice = voices.find(voice => voice.lang.includes('en-GB') || voice.name.toLowerCase().includes('british') || voice.name.toLowerCase().includes('uk'));
+          if (britishVoice) {
+            utterance.voice = britishVoice;
+          }
+          
+          utterance.onend = () => {
+            isNarratorSpeaking = false;
+            narratorBtn.innerHTML = `<i class="fa-solid fa-volume-high text-emerald-400"></i><span>Narrate Question (UK)</span>`;
+          };
+
+          isNarratorSpeaking = true;
+          narratorBtn.innerHTML = `<i class="fa-solid fa-circle-stop text-red-500"></i><span>Stop Speaking</span>`;
+          window.speechSynthesis.speak(utterance);
+        }
+      } else {
+        alert("Text-to-speech is currently not supported in this browser version.");
+      }
+    }
+
+    // Force voice list pre-fetching
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>
